@@ -6,11 +6,11 @@
 
 That will try to install the requirements in your current environment.
 
-*NOTE*: If you have not setup a `virtualenv <https://pypi.python.org/pypi/virtualenv>`_
+*NOTE*: If you have not setup a [virtualenv](https://pypi.python.org/pypi/virtualenv)
 this will most likely try to install dependencies globally and might require more
 privileges.
 
-In case you want to avoid messing with your global environment, you can use `Buildout (optional)`_.
+In case you want to avoid messing with your global environment, you can use `Buildout (optional)`.
 
 ### Run the client:
 
@@ -21,7 +21,7 @@ In case you want to avoid messing with your global environment, you can use `Bui
 
 ### How to contribute
 
-We accept pull requests. `Fork the repository <https://github.com/ethereum/pyethereum/fork>`_ and send your PR!
+We accept pull requests. `Fork the repository and send your PR!
 
 ### dev_requirements
 
@@ -36,7 +36,7 @@ To install the dependencies necessary for development (testing, ...), run::
 
 ### Testing
 
-`pytest <http://pytest.org/latest/>`_ is used for testing
+`[pytest](http://pytest.org/latest/) is used for testing
 
 In order to run tests, you need to prepare the ``fixtures``-submodule
 (not necessary when using bootstrap)::
