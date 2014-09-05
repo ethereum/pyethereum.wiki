@@ -12,13 +12,6 @@ privileges.
 
 In case you want to avoid messing with your global environment, you can use `Buildout (optional)`.
 
-### Run the client:
-
-``pyeth``
-
-## For developers
-
-
 ### How to contribute
 
 We accept pull requests. `Fork the repository and send your PR!
