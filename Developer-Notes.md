@@ -1,5 +1,4 @@
-Installation:
-++++++++++++++
+### Installation:
 
 - Python2.7 is required
 
@@ -13,30 +12,30 @@ privileges.
 
 In case you want to avoid messing with your global environment, you can use `Buildout (optional)`_.
 
-Run the client:
-+++++++++++++++
+### Run the client:
+
 ``pyeth``
 
-For developers
----------------
+## For developers
 
-How to contribute
-++++++++++++++++++
+
+### How to contribute
+
 We accept pull requests. `Fork the repository <https://github.com/ethereum/pyethereum/fork>`_ and send your PR!
 
-dev_requirements
-+++++++++++++++++
+### dev_requirements
+
 To install the dependencies necessary for development (testing, ...), run::
 
     pip install -r dev_requirements.txt
 
-Coding
-+++++++
-#.  You should write code compatible with Python3.
-#.  Your code should pass PEP8 check.
+### Coding
 
-Testing
-+++++++++
+* You should try to write code compatible with Python3.
+* Your code should pass PEP8 check.
+
+### Testing
+
 `pytest <http://pytest.org/latest/>`_ is used for testing
 
 In order to run tests, you need to prepare the ``fixtures``-submodule
@@ -64,8 +63,8 @@ Tips for testing with the VM::
     ``py.test -s tests/test_vm.py``
 3. You can customize the level of VM logging detail by modifying PBLogger in processblock.py
 
-Logging:
-+++++++++
+### Logging:
+
 Please use the ``logging`` module for logging.
 
 For basic, verbose logging functionality, the following is sufficient (adjust level to your needs)::
@@ -79,8 +78,8 @@ If you need a more advanced setup, have a look at the
 `python docs <http://docs.python.org/2/library/logging.html>`_
 
 
-Easy Debugging:
-~~~~~~~~~~~~~~~~
+### Easy Debugging:
+
 The ``eth.py`` script, understands a command line flag for easy debugging, e.g.::
 
     pyethereum/eth.py -L pyethereum.wire:DEBUG,:INFO ...<other args>
@@ -92,29 +91,29 @@ will set the log-level for ``wire`` to ``DEBUG`` and the root logger to ``INFO``
 logs everything to the console.
 
 
-Buildout (optional)
--------------------
+### Installation with Buildout (optional)
+
 You can have dependencies managed by `buildout <http://buildout.org>`_ --
 a ``buildout.cfg`` is already included in the project.
 
-Bootstrap:
-++++++++++++++++
+**Bootstrap**:
+
 In order to do so, you'll need to bootstrap the project (needs only be
 done once). On systems that provide ``curl`` you can use the following handy
 one-liner (`no curl`_ ?):
 
 ``curl http://downloads.buildout.org/2/bootstrap.py | python``
 
-Build and run:
-+++++++++++++++
+**Build and run:**
+
 Build the project via ``bin/buildout`` and run the client via ``bin/eth``.
 
 This will install dependencies in a virtualenv, provide you with a scoped ``python``
 interpreter (``bin/python``) and make all console_scripts available in the
 ``bin`` directory.
 
-develop.cfg
-++++++++++++
+**develop.cfg**
+
 Instead of only running ``bin/buildout``, there is an extending
 buildout configuration for development purposes (it will install the
 dev_requirements, prepare tests, etc...). It is an *executable* .cfg file::
@@ -123,11 +122,11 @@ dev_requirements, prepare tests, etc...). It is an *executable* .cfg file::
 
 will run the extended buildout.
 
-Hints:
-+++++++
+### Hints:
 
-console-scripts
-~~~~~~~~~~~~~~~
+
+**console-scripts**
+
 If you follow the **buildout** way, some of the commands in this `README` will change,
 since buildout installs the dependencies as well as pyethereum's console_scripts in the ``bin/``-directory.
 For example, instead of running the cli client with::
@@ -137,15 +136,15 @@ For example, instead of running the cli client with::
 
 same goes for ``behave`` which becomes ``bin/behave``.
 
-no curl
-~~~~~~~~
+**no curl**
+
 If your system has ``wget`` and not ``curl`` you can also use ``wget -O -``
 in place of ``curl``. Otherwise download the `bootstrap script <http://downloads.buildout.org/2/bootstrap.py>`_
 into the project folder and call ``python bootstrap.py``.  (If you get setuptools issue, try
 ``python bootstrap.py -v 2.1.1``)
 
-buildout default.cfg
-~~~~~~~~~~~~~~~~~~~~~~
+**buildout default.cfg**
+
 To prevent buildout from cluttering your working directory with an ``eggs/`` directory, you should
 consider using a ``~/.buildout/default.cfg``::
 
