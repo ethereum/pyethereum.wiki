@@ -83,6 +83,45 @@ will set the log-level for ``wire`` to ``DEBUG`` and the root logger to ``INFO``
 
 logs everything to the console.
 
+### Monkey patching
+`bin/pyeth` tries to import a module named `pyethereum/monkeypatch.py`. You can use [monkey patching](https://en.wikipedia.org/wiki/Monkey_patch) to temporarily introduce alternate control flow e.g. 
+```
+"Monkey Patch Example"
+import pyethereum.packeter
+pyethereum.packeter.Packeter.CLIENT_VERSION += '/YourName'
+
+# set processblock log details
+import pyethereum.processblock as pb
+pb.pblogger.log_state_delta = True
+pb.pblogger.log_ops = True
+
+# write failed blocks to disc
+import pyethereum.utils as utils
+orig_verify = pb.verify
+
+def log_verify(block, parent):
+   res = orig_verify(block, parent)
+   if not res:
+        pb.logger.debug('### VERIFICATION FAILED ### %r', e)
+        f = os.path.join(utils.data_dir, 'badblock.log')
+        open(f, 'w').write(str(block.hex_serialize()))
+        print block.hex_serialize()
+    return res
+pb.verify = log_verify
+
+# import other patches
+import blockfetcherpatch
+
+# ...
+```
+
+
+
+
+
+```
+
+
 
 ### Installation with Buildout (optional)
 
