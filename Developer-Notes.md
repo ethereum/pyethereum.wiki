@@ -85,8 +85,10 @@ logs everything to the console.
 
 ### Monkey patching
 `bin/pyeth` tries to import a module named `pyethereum/monkeypatch.py`. You can use [monkey patching](https://en.wikipedia.org/wiki/Monkey_patch) to temporarily introduce alternate control flow e.g. 
-```
+
 "Monkey Patch Example"
+
+```
 import pyethereum.packeter
 pyethereum.packeter.Packeter.CLIENT_VERSION += '/YourName'
 
@@ -111,20 +113,8 @@ pb.verify = log_verify
 
 # import other patches
 import blockfetcherpatch
-
-# ...
 ```
-
-
-
-
-
-```
-
-
-
-### Installation with Buildout (optional)
-
+### Installation with Buildout
 You can have dependencies managed by `buildout <http://buildout.org>`_ --
 a ``buildout.cfg`` is already included in the project.
 
