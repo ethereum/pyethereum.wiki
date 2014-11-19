@@ -39,4 +39,24 @@ The tester itself does not provide access to other data like the block timestamp
 * Gas stuff: `s.block.min_gas_price`, `s.block.gas_limit`, `s.block.gas_used`
 
 ### Additional useful functions
-TODO helping integer from/to strings
+TODO find these in the pyethereum source.
+
+[WARNING this is for this pull request about strings](https://github.com/ethereum/serpent/pull/21),
+Serpent master currently puts the string at the right side. Alethzero does it on the left side, and that is how strings work in C/C++ so i go that way.
+
+    def i(str):
+        s,f = 0, 1
+        for i in range(len(str)):
+            s += f*ord(str[len(str)-i-1])
+            f *= 256
+        for i in range(32 - len(str)): # Right pad instead of left.
+            s *= 256;
+        return s
+    
+    def stri(i):
+        while i > 0:
+            s += chr(i%256)
+            i /=256
+        return "".join(reversed(s))
+
+We also want an easy way to sha3 things with lists of slots as-EVM-does, i currently use [an Ethereum contract](https://github.com/o-jasper/o-jasper.github.io/tree/master/eth-entity/tx-swap/just_hash.se) and the `s.send` return value for that.
