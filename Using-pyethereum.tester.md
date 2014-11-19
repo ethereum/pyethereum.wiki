@@ -2,6 +2,7 @@ It will be documented as if you did:
 
     import pyethereum
     t = pyethereum.tester
+    u = pyethereum.utils
     s = t.state()
 
 ### Slot values(including return values)
@@ -40,6 +41,9 @@ The tester itself does not provide access to other data like the block timestamp
 
 ### Additional useful functions
 TODO find these in the pyethereum source.
+
+* `u.privtoaddr(privkey)`
+   + Returns: the address corresponding to a private key.
 
 [WARNING this is for this pull request about strings](https://github.com/ethereum/serpent/pull/21),
 Serpent master currently puts the string at the right side. Alethzero does it on the left side, and that is how strings work in C/C++ so i go that way.
