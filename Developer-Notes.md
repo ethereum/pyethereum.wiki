@@ -14,11 +14,11 @@ In case you want to avoid messing with your global environment, you can use `Bui
 
 ### How to contribute
 
-We accept pull requests. `Fork the repository and send your PR!
+We accept pull requests. [Fork](https://github.com/ethereum/pyethereum/fork) the repository and send your PR!
 
 ### dev_requirements
 
-To install the dependencies necessary for development (testing, ...), run::
+To install the dependencies necessary for development (testing, ...), run:
 
     pip install -r dev_requirements.txt
 
@@ -29,10 +29,10 @@ To install the dependencies necessary for development (testing, ...), run::
 
 ### Testing
 
-`[pytest](http://pytest.org/latest/) is used for testing
+[`pytest`](http://pytest.org/latest/) is used for testing
 
 In order to run tests, you need to prepare the ``fixtures``-submodule
-(not necessary when using bootstrap)::
+(not necessary when using bootstrap):
 
     git submodule init
     git submodule update --recursive
@@ -40,7 +40,7 @@ In order to run tests, you need to prepare the ``fixtures``-submodule
 then run the tests either by calling
 ``py.test`` (or ``behave`` for a set of older tests) consecutively or by calling ``tox`` (which will do both).
 
-In order to update the ``fixtures``-submodule::
+In order to update the ``fixtures``-submodule:
 
     git submodule status
     cd fixtures/
@@ -48,9 +48,9 @@ In order to update the ``fixtures``-submodule::
     cd ..
     git commit -m 'updated fixtures submodule'
 
-Tips for testing with the VM::
+Tips for testing with the VM:
 
-1. You can get traces for a transaction using the API and ethclient, e.g.::
+1. You can get traces for a transaction using the API and ethclient, e.g.:
     bin/pyethclient trace 522f583b94cb3a16deca41404ef404c2c1b3484070af2ec7971bc4e1a17c556e
 2. Use the ``-s`` modifier to see the log output of tests, e.g.
     ``py.test -s tests/test_vm.py``
@@ -68,12 +68,12 @@ For basic, verbose logging functionality, the following is sufficient (adjust le
     logger = logging.getLogger(__name__)
 
 If you need a more advanced setup, have a look at the
-`python docs <http://docs.python.org/2/library/logging.html>`_
+[python docs](http://docs.python.org/2/library/logging.html)
 
 
 ### Easy Debugging:
 
-The ``eth.py`` script, understands a command line flag for easy debugging, e.g.::
+The ``eth.py`` script, understands a command line flag for easy debugging, e.g.:
 
     pyethereum/eth.py -L pyethereum.wire:DEBUG,:INFO ...<other args>
 
@@ -115,7 +115,7 @@ pb.verify = log_verify
 import blockfetcherpatch
 ```
 ### Installation with Buildout
-You can have dependencies managed by `buildout <http://buildout.org>`_ --
+You can have dependencies managed by [buildout](http://buildout.org>) - 
 a ``buildout.cfg`` is already included in the project.
 
 **Bootstrap**:
@@ -138,9 +138,9 @@ interpreter (``bin/python``) and make all console_scripts available in the
 
 Instead of only running ``bin/buildout``, there is an extending
 buildout configuration for development purposes (it will install the
-dev_requirements, prepare tests, etc...). It is an *executable* .cfg file::
+dev_requirements, prepare tests, etc...). It is an *executable* .cfg file:
 
-  ./develop.cfg
+    ./develop.cfg
 
 will run the extended buildout.
 
@@ -151,7 +151,7 @@ will run the extended buildout.
 
 If you follow the **buildout** way, some of the commands in this `README` will change,
 since buildout installs the dependencies as well as pyethereum's console_scripts in the ``bin/``-directory.
-For example, instead of running the cli client with::
+For example, instead of running the cli client with:
 
     pyethereum/eth.py # it will become
     bin/eth
@@ -161,14 +161,14 @@ same goes for ``behave`` which becomes ``bin/behave``.
 **no curl**
 
 If your system has ``wget`` and not ``curl`` you can also use ``wget -O -``
-in place of ``curl``. Otherwise download the `bootstrap script <http://downloads.buildout.org/2/bootstrap.py>`_
+in place of ``curl``. Otherwise download the [bootstrap script](http://downloads.buildout.org/2/bootstrap.py)
 into the project folder and call ``python bootstrap.py``.  (If you get setuptools issue, try
 ``python bootstrap.py -v 2.1.1``)
 
 **buildout default.cfg**
 
 To prevent buildout from cluttering your working directory with an ``eggs/`` directory, you should
-consider using a ``~/.buildout/default.cfg``::
+consider using a ``~/.buildout/default.cfg``:
 
     export "BDIR=$HOME/.buildout"
     mkdir -p $BDIR/eggs $BDIR/extends $BDIR/cache
