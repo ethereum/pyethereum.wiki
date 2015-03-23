@@ -33,7 +33,7 @@ To install the dependencies necessary for development (testing, ...), run:
 * Use `rlp.utils.ascii_chr()` instead `chr()`
 * Use `utils.safe_ord()` instead `ord()`
 * Use `//` instead `/` to divide integer
-* Use bytes for every hard coded string
+* Use bytes for every hard coded string. It is not enough to add `b` before every string, because in Py2, `'foo'[0] == 'f'` and in Py3, `b'foo'[0] == 102`, so everywhere use `in_to_bytes(data[i])` instead of `data[i]` (see https://github.com/ethereum/pyethereum/commit/72331f81e42e11e8c3d2f584f5d49befb4ec3722#diff-a353fb065c72ecea2d0526509dd51d41L7)
 
 ### Testing
 
