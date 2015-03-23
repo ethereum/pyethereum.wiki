@@ -24,8 +24,16 @@ To install the dependencies necessary for development (testing, ...), run:
 
 ### Coding
 
-* You should try to write code compatible with Python3.
+* You should try to write code compatible with Python3 (see http://www.diveintopython3.net/porting-code-to-python-3-with-2to3.html).
 * Your code should pass PEP8 check.
+* Use absolute path for `import` (eg. `from pyethereum import utils`)
+* Use `rlp.utils.decode_hex` and `rlp.utils.encode_hex` instead of `.decode('hex')` and `.encode('hex')`
+* Use `utils.is_numeric()` and `utils.is_string()` instead of `isinstance()`
+* Use `utils.to_string()` instead `str()`
+* Use `rlp.utils.ascii_chr()` instead `chr()`
+* Use `utils.safe_ord()` instead `ord()`
+* Use `//` instead `/` to divide integer
+* Use bytes for every hard coded string
 
 ### Testing
 
