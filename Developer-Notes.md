@@ -10,8 +10,6 @@ That will try to install the requirements in your current environment.
 this will most likely try to install dependencies globally and might require more
 privileges.
 
-In case you want to avoid messing with your global environment, you can use `Buildout (optional)`.
-
 ### How to contribute
 
 We accept pull requests. [Fork](https://github.com/ethereum/pyethereum/fork) the repository and send your PR!
