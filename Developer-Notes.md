@@ -37,8 +37,7 @@ To install the dependencies necessary for development (testing, ...), run:
 
 [`pytest`](http://pytest.org/latest/) is used for testing
 
-In order to run tests, you need to prepare the ``fixtures``-submodule
-(not necessary when using bootstrap):
+In order to run tests, you need to prepare the ``fixtures``-submodule:
 
     git submodule init
     git submodule update --recursive
@@ -120,67 +119,3 @@ pb.verify = log_verify
 # import other patches
 import blockfetcherpatch
 ```
-### Installation with Buildout
-You can have dependencies managed by [buildout](http://buildout.org>) - 
-a ``buildout.cfg`` is already included in the project.
-
-**Bootstrap**:
-
-In order to do so, you'll need to bootstrap the project (needs only be
-done once). On systems that provide ``curl`` you can use the following handy
-one-liner (`no curl`_ ?):
-
-``curl http://downloads.buildout.org/2/bootstrap.py | python``
-
-**Build and run:**
-
-Build the project via ``bin/buildout`` and run the client via ``bin/eth``.
-
-This will install dependencies in a virtualenv, provide you with a scoped ``python``
-interpreter (``bin/python``) and make all console_scripts available in the
-``bin`` directory.
-
-**develop.cfg**
-
-Instead of only running ``bin/buildout``, there is an extending
-buildout configuration for development purposes (it will install the
-dev_requirements, prepare tests, etc...). It is an *executable* .cfg file:
-
-    ./develop.cfg
-
-will run the extended buildout.
-
-### Hints:
-
-
-**console-scripts**
-
-If you follow the **buildout** way, some of the commands in this `README` will change,
-since buildout installs the dependencies as well as pyethereum's console_scripts in the ``bin/``-directory.
-For example, instead of running the cli client with:
-
-    pyethereum/eth.py # it will become
-    bin/eth
-
-same goes for ``behave`` which becomes ``bin/behave``.
-
-**no curl**
-
-If your system has ``wget`` and not ``curl`` you can also use ``wget -O -``
-in place of ``curl``. Otherwise download the [bootstrap script](http://downloads.buildout.org/2/bootstrap.py)
-into the project folder and call ``python bootstrap.py``.  (If you get setuptools issue, try
-``python bootstrap.py -v 2.1.1``)
-
-**buildout default.cfg**
-
-To prevent buildout from cluttering your working directory with an ``eggs/`` directory, you should
-consider using a ``~/.buildout/default.cfg``:
-
-    export "BDIR=$HOME/.buildout"
-    mkdir -p $BDIR/eggs $BDIR/extends $BDIR/cache
-    echo "[buildout]" >> $BDIR/default.cfg
-    echo "eggs-directory = $BDIR/eggs" >> $BDIR/default.cfg
-    echo "download-cache = $BDIR/cache" >> $BDIR/default.cfg
-    echo "extends-cache = $BDIR/extends" >> $BDIR/default.cfg
-
-After doing that, cleaning your clone with ``git clean -xfd`` and redoing the **Bootstrap** part is recommended.
