@@ -16,7 +16,7 @@ If you get the following error:
 
 then you need the SSL development libraries. To install them:
 
-On Debian, Ubuntu and Ubuntu descendants:
+On Debian, Ubuntu, Linux Mint and other Ubuntu descendants:
 
 ``sudo apt-get install libssl-dev``
 
