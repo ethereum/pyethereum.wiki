@@ -10,6 +10,20 @@ That will try to install the requirements in your current environment.
 this will most likely try to install dependencies globally and might require more
 privileges.
 
+If you get the following error:
+
+``scrypt-1.1.6/lib/crypto/crypto_aesctr.c:38:25: fatal error: openssl/aes.h: No such file or directory``
+
+then you need the SSL development libraries. To install them:
+
+On Debian, Ubuntu and Ubuntu descendants:
+
+``sudo apt-get install libssl-dev``
+
+On Fedora, CentOS and RedHat:
+
+``sudo yum install openssl-devel``
+
 ### How to contribute
 
 We accept pull requests. [Fork](https://github.com/ethereum/pyethereum/fork) the repository and send your PR!
