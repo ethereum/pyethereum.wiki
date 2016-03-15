@@ -24,7 +24,7 @@ On Fedora, CentOS and RedHat:
 
 ``sudo yum install openssl-devel``
 
-## Installing dependencies for OS X
+#### Installing dependencies for OS X
 If you are trying to run pyethereum on OS X, please make sure you have the following dependencies installed:
 
 ``brew install pkg-config libffi autoconf automake libtool openssl``
