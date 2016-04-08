@@ -94,6 +94,10 @@ For basic, verbose logging functionality, the following is sufficient (adjust le
 If you need a more advanced setup, have a look at the
 [python docs](http://docs.python.org/2/library/logging.html)
 
+#### Pretty printed json logging
+The json log can be hard to read. Here is, how you can redirect it through pretty printing (while still being able to grep for keywords):
+
+    tail -f logfile.json|cut -b25-|while IFS=$'\n' read -r line; do python -mjson.tool <<<"$line"; done
 
 ### Easy Debugging:
 
