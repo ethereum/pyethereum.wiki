@@ -111,6 +111,8 @@ will set the log-level for ``wire`` to ``DEBUG`` and the root logger to ``INFO``
 
 logs everything to the console.
 
+Furthermore, the log handler supports a special log level, `log.DEV(msg, **kwargs)`, that will be highlighted in the log. Use this, if you want some temporary debug logging to stand out. The internal loglevel is `CRITICAL`, so it should always appear, even if you go with the default log settings (i.e. don't define `-l...`).
+
 ### Monkey patching
 `bin/pyeth` tries to import a module named `pyethereum/monkeypatch.py`. You can use [monkey patching](https://en.wikipedia.org/wiki/Monkey_patch) to temporarily introduce alternate control flow e.g. 
 
