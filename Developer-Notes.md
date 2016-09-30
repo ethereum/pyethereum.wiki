@@ -1,6 +1,6 @@
 ### Installation:
 
-- Python2.7 is required
+- only Python versions 2.7, 3.4, or 3.5 are supported.
 
 ``pip install -r requirements.txt``
 
