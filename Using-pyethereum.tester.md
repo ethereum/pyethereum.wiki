@@ -25,3 +25,24 @@ The tester module generates ten keys and ten addresses: `t.k0` ... `t.k9` and th
 * `c.head_state` returns the State object at the head. You can then access various methods of this including `get_code(addr)`, `get_balance(addr)`, `get_nonce(addr)` and `get_storage_at(addr, key)`.
 * `c.block.transactions` returns the transactions included in the block
 * `c.head_state.receipts` returns the receipts
+
+### Example
+
+```python
+from ethereum.tools import tester
+c = tester.Chain()
+x = c.contract('def foo(x): return x + 5', language='serpent')
+assert x.foo(2) == 7
+bn = c.head_state.block_number
+c.mine(5)
+assert c.head_state.block_number == bn + 5
+x2 = c.contract("""
+data moose
+
+def increment_moose():
+    self.moose += 1
+    return self.moose
+""", language='serpent')
+assert x2.increment_moose() == 1
+assert x2.increment_moose() == 2
+```
