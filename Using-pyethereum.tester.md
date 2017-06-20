@@ -31,7 +31,10 @@ The tester module generates ten keys and ten addresses: `t.k0` ... `t.k9` and th
 ```python
 from ethereum.tools import tester
 c = tester.Chain()
-x = c.contract('def foo(x): return x + 5', language='serpent')
+x = c.contract("""
+def foo(x):
+    return x + 5
+""", language='serpent')
 assert x.foo(2) == 7
 bn = c.head_state.block_number
 c.mine(5)
