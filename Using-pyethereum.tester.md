@@ -7,14 +7,19 @@ It will be documented as if you did:
 ### Interacting with the blockchain
 
 * `t.Chain()` creates a new test-blockchain with a genesis block.
-   + Returns the chain.
+   + Returns the chain tester.
+* `t.State()` creates a new test-state with the genesis state passed in.
+   + Can be used for lightweight testing when you don't need mining & block logic.
+   + Returns the state tester.
 * `c.tx(private_key, to, value, data=b'')` sends a transaction using the given private key to the given address with the given value and data.
    + Returns the return value of the transaction execution
 * `c.contract(code, language='evm')` creates a contract with the given code, in the given language. Acceptable arguments are 'evm', 'serpent', 'solidity' and 'viper'. If any of the latter three are used, returns an ABIContract object, of which you can then call functions.
-* `s.mine(n=1, coinbase=a0)` pretend-mines `n` times, with `coinbase` the blockmaker.
+* `c.mine(n=1, coinbase=a0)` pretend-mines `n` times, with `coinbase` the blockmaker.
    + Returns nothing; (`None`)
-* `s.snapshot()` returns a snapshot object.
-* `s.revert(snapshot)` takes a snapshot as input and reverts to that snapshot.
+* `c.change_head(parent, coinbase=a0)` changes the tester's `head_state` to build on the block that you pass in as `parent`.
+   + Returns nothing; (`None`)
+* `c.snapshot()` returns a snapshot object.
+* `c.revert(snapshot)` takes a snapshot as input and reverts to that snapshot.
 
 ### Convenience accounts
 
