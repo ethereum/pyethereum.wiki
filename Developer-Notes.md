@@ -3,8 +3,7 @@
 git clone https://github.com/ethereum/py-evm.git
 virtualenv -p python3.6 pyethereum
 ```
-
-- only Python versions 2.7, 3.4, or 3.5 are supported.
+Only Python versions 2.7, 3.4, or 3.5 are supported.
 
 ```
 cd pyethereum
