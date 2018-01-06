@@ -1,6 +1,6 @@
 ### Installation:
 ```
-git clone https://github.com/ethereum/py-evm.git
+git clone https://github.com/ethereum/pyethereum.git
 virtualenv -p python3.6 pyethereum
 ```
 Only Python versions 2.7, 3.4, 3.5 or 3.6 are supported.
