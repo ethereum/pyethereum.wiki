@@ -1,13 +1,15 @@
 ### Installation:
-
-`git clone https://github.com/ethereum/py-evm.git`
-`virtualenv -p python3.6 pyethereum`
+```
+git clone https://github.com/ethereum/py-evm.git
+virtualenv -p python3.6 pyethereum
+```
 
 - only Python versions 2.7, 3.4, or 3.5 are supported.
 
-`cd pyethereum`
-`pip install -r requirements.txt`
-
+```
+cd pyethereum
+pip install -r requirements.txt
+```
 That will try to install the requirements in your current environment.
 
 *NOTE*: If you have not setup a [virtualenv](https://pypi.python.org/pypi/virtualenv)
